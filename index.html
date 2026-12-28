@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- PROTOTYPE, throwaway. Three visual directions for RuinRunner on one page.
-     ?variant=A|B|C|C0|C1|C2|C3  &card=<slug>  &page=card|rule|article|report|styles  &theme=light|dark  &view=board -->
+     ?variant=A|B|C|C0|C1|C2|C3  &card=<slug>  &page=card|rule|article|report|styles|compare  &theme=light|dark  &view=board -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROTOTYPE - RuinRunner visual direction</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800;900&family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Figtree:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
@@ -190,6 +190,12 @@ del{background:var(--del-hi);text-decoration-thickness:1px}ins{background:var(--
 /* ---------- styles page ---------- */
 .styles{max-width:1000px;margin:auto;padding:var(--s5) var(--s4)}.styles h2{margin:var(--s6) 0 var(--s3)}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3)}.sw div{font-size:13px;line-height:18px}.sw i{display:block;height:56px;border:1px solid var(--outline-variant);border-radius:var(--r);margin-bottom:var(--s1)}
+/* ---------- compare page ---------- */
+.cmp{max-width:1280px;margin:auto;padding:var(--s5) var(--s4)}.cmp h2{margin:var(--s6) 0 var(--s3)}.cmp .scroll{overflow-x:auto}
+#app .cmp table{width:100%;min-width:900px;border-collapse:collapse;font-size:15px;line-height:21px}
+#app .cmp td,#app .cmp th{width:auto;padding:0;border:0;border-bottom:1px solid var(--outline-variant);text-align:left;vertical-align:top;font-size:15px;color:var(--on-surface)}
+#app .cmp th,#app .cmp td.t{padding:12px}#app .cmp th{font-weight:600}#app .cmp tbody th{position:sticky;left:0;background:var(--surface);min-width:110px}#app .cmp tbody th span{display:block;font-weight:400;color:var(--on-surface-variant)}
+.cmp td a{display:block;padding:12px;min-height:var(--touch);color:inherit;text-decoration:none}.cmp td a:hover{background:var(--surface-container);text-decoration:underline}
 /* ---------- prototype bar and board ---------- */
 #bar{position:fixed;z-index:99;bottom:0;left:0;right:0;height:56px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/1 system-ui,sans-serif;overflow-x:auto}
 #bar button{min-width:36px;height:40px;padding:0 9px;border-radius:6px;white-space:nowrap}#bar button.on{background:#fff;color:#000}#bar span{padding:0 4px;white-space:nowrap}
@@ -351,6 +357,22 @@ function styles() {
   <h2>Camel</h2><div style="display:flex;gap:16px;align-items:end"><span class="camel" style="width:32px;height:32px"></span><span class="camel" style="width:56px;height:56px"></span><span class="camel" style="width:96px;height:96px"></span></div></div>`;
 }
 
+const CMP = {
+  A: [['Text first, small card on the right, all rulings open', 'Contents on the left, rule number in the margin', 'One calm column', 'One column, decks split by lines'], ['One orange line', 'Literata', 'Square', 'Header', 'Long pages, little color']],
+  B: [['Big card in a teal header, official and judge rulings side by side', 'Blocks, step bar on top', 'Camel banner, white blocks', 'Camel banner, one white block per deck'], ['Teal header', 'Alegreya', 'Square', 'Header', 'Less text on screen']],
+  C: [['Card list on the left, card and info on the right, rulings open on tap', 'Contents on the left, compact rows', 'Contents on the left, rule and comment side by side', 'Deck list on the left, one long panel'], ['Almost none', 'Barlow Semi Condensed', 'Rounded', 'Bottom bar', 'Lacks color, card list not needed']],
+  C0: [['C without the card list, right column stays in view', 'Same as C', 'Same as C', 'Same as C'], ['Almost none', 'Same as C', 'Rounded', 'Bottom bar', 'Lacks color']],
+  C1: [['Header in the domain color, one list of rulings', 'C with a blue header and pale blue titles', 'Orange header, no contents list', 'Orange header, deck titles in domain colors'], ["What you're looking at", 'Same as C', 'Rounded', 'Bottom bar', 'Looks different from card to card']],
+  C2: [['Teal header, orange labels, one list of rulings', 'C with teal titles and orange numbers', 'Teal header and titles, no contents list', 'Same teal on every deck'], ['The brand', 'Same as C', 'Rounded', 'Bottom bar', 'Closest to an official Riot page']],
+  C3: [['Blurred card art header, official and judge rulings side by side', 'C with a camel header and dark titles', 'Camel header, dark titles, no contents list', 'Camel header, dark titles'], ['The artwork', 'Same as C', 'Rounded', 'Bottom bar', "Relies most on Riot's art"]],
+};
+function compare() {
+  const pages = ['card', 'rule', 'article', 'report'];
+  const table = (cols, row) => `<div class="scroll"><table><thead><tr><th>Option</th>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${Object.keys(names).map((v) => `<tr><th scope="row">${v}<span>${names[v]}</span></th>${row(v)}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="cmp"><h1>Compare</h1><h2>Page by page, on desktop</h2><p class="muted small" style="margin-bottom:12px">Click a cell to open it.</p>${table(['Card', 'Rule', 'Article', 'Article + images'], (v) => CMP[v][0].map((x, n) => `<td><a href="${url({ variant: v, page: pages[n] })}" data-go="${v} ${pages[n]}">${x}</a></td>`).join(''))}
+  <h2>Overall</h2>${table(['Color comes from', 'Title font', 'Corners', 'Phone search', 'Weak point'], (v) => CMP[v][1].map((x) => `<td class="t">${x}</td>`).join(''))}</div>`;
+}
+
 function url(o) { const q = new URLSearchParams(); for (const [k, v] of Object.entries({ ...S, ...o })) if (v) q.set(k, v); return '?' + q; }
 function set(o) { Object.assign(S, o); history.replaceState(null, '', url({})); scrollTo(0, 0); draw(); }
 function cycle(d) { const k = Object.keys(names); set({ variant: k[(k.indexOf(S.variant) + d + k.length) % k.length] }); }
@@ -359,17 +381,18 @@ function draw() {
   const el = document.documentElement; el.dataset.variant = S.variant[0]; el.dataset.opt = S.variant; el.dataset.theme = S.theme; el.dataset.page = S.page;
   load(); if (S.page === 'card' || S.page === 'styles') el.dataset.dom = card.domains[0]; else delete el.dataset.dom;
   document.body.className = (S.variant === 'C0' ? 'C ' : S.variant[1] ? 'C CX ' : '') + S.variant + (bare ? ' bare' : '');
-  if (S.view === 'board' && !bare) {
+  if (S.view === 'board' && S.page !== 'compare' && !bare) {
     const f = (c, t) => `<div><p>${c === 'ph' ? 'Phone' : 'Desktop'}, ${t}</p><div class="${c}"><iframe title="${c} ${t}" src="${url({ theme: t, view: '' })}&bare=1"></iframe></div></div>`;
     app.innerHTML = `<div id="board">${f('ph', 'light')}${f('dk', 'light')}${f('ph', 'dark')}${f('dk', 'dark')}</div>`;
-  } else app.innerHTML = head() + (S.page === 'styles' ? styles() : V[S.variant][S.page]());
+  } else app.innerHTML = head() + (S.page === 'compare' ? compare() : S.page === 'styles' ? styles() : V[S.variant][S.page]());
   if (bare) { bar.remove(); return; }
   const b = (k, v, t, c = '') => `<button class="${S[k] === v ? 'on' : ''} ${c}" data-k="${k}" data-v="${v}">${t}</button>`;
-  bar.innerHTML = `<button data-c="-1" aria-label="Previous">&larr;</button><span>${S.variant} (${names[S.variant]})</span><button data-c="1" aria-label="Next">&rarr;</button><span>|</span>${Object.keys(names).map((n) => b('variant', n, n)).join('')}<span>|</span>${b('page', 'card', 'Card')}<button data-next ${S.page === 'card' ? '' : 'hidden'}>Next card</button>${b('page', 'rule', 'Rule')}${b('page', 'article', 'Article')}${b('page', 'report', 'Article + images')}${b('page', 'styles', 'Styles')}<span>|</span>${b('theme', 'light', 'Light')}${b('theme', 'dark', 'Dark')}<span class="bd">|</span><button class="bd ${S.view ? 'on' : ''}" data-board>Phone + desktop</button>`;
+  bar.innerHTML = `<button data-c="-1" aria-label="Previous">&larr;</button><span>${S.variant} (${names[S.variant]})</span><button data-c="1" aria-label="Next">&rarr;</button><span>|</span>${Object.keys(names).map((n) => b('variant', n, n)).join('')}<span>|</span>${b('page', 'card', 'Card')}<button data-next ${S.page === 'card' ? '' : 'hidden'}>Next card</button>${b('page', 'rule', 'Rule')}${b('page', 'article', 'Article')}${b('page', 'report', 'Article + images')}${b('page', 'styles', 'Styles')}${b('page', 'compare', 'Compare')}<span>|</span>${b('theme', 'light', 'Light')}${b('theme', 'dark', 'Dark')}<span class="bd">|</span><button class="bd ${S.view ? 'on' : ''}" data-board>Phone + desktop</button>`;
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,a'); if (!t) return;
-  if (t.dataset.c) cycle(+t.dataset.c);
+  if (t.dataset.go) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); const [variant, page] = t.dataset.go.split(' '); set({ variant, page }); }
+  else if (t.dataset.c) cycle(+t.dataset.c);
   else if (t.dataset.k) set({ [t.dataset.k]: t.dataset.v });
   else if ('next' in t.dataset) set({ card: cards[(cards.indexOf(card) + 1) % cards.length].slug });
   else if ('board' in t.dataset) set({ view: S.view ? '' : 'board' });
