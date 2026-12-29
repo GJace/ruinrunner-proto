@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- PROTOTYPE, throwaway. Question: what is the homepage's one job, and what stays on it?
      Three homepages in the approved "Black and gold" direction, each built around a different job.
-     ?variant=A1|A2|A|B|C (A1 = A2 with the rulebooks as plain links)  &theme=light|dark  &view=board
+     ?variant=A1|A2|A|B|C (A1 = the chosen one, A2 with the rulebooks as plain links)  &theme=light|dark  &view=board
      Links open the matching page on the live site, since the new URLs do not exist yet. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROTOTYPE - RuinRunner homepage</title>
@@ -117,7 +117,7 @@ const D = {"cr":[{"id":"000","title":"Golden and Silver Rules"},{"id":"100","tit
 const LIVE = 'https://ruinrunner.com';
 const P = new URLSearchParams(location.search);
 const names = { A1: 'Search first, plain links', A2: 'Search first, revised', A: 'Search first', B: 'Directory', C: 'What is current' };
-const S = { variant: names[P.get('variant')] ? P.get('variant') : 'A2', theme: P.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), view: P.get('view') || '' };
+const S = { variant: names[P.get('variant')] ? P.get('variant') : 'A1', theme: P.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), view: P.get('view') || '' };
 const bare = P.has('bare');
 const app = document.getElementById('app'), bar = document.getElementById('bar'), dlg = document.getElementById('dlg');
 const ico = { search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>', menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18" fill="currentColor"/>', right:'<path d="m9 6 6 6-6 6"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>' };
@@ -160,7 +160,7 @@ const hint = () => innerWidth >= 840 ? EX.join(' or ') : EX[Math.floor(Math.rand
 const news = () => { const [lead, ...rest] = D.posts; return `<section class="news"><div class="head"><h2>Latest articles</h2><a href="${LIVE}/articles/">All articles</a></div><div class="cols"><a class="lead" href="${LIVE}/articles/${lead.slug}/"><strong>${esc(lead.title)}</strong><span class="muted">${lead.author}, ${lead.day}</span></a><div>${rest.slice(0, 4).map((p) => `<a class="row" href="${LIVE}/articles/${p.slug}/"><span class="txt"><b>${esc(p.title)}</b><span class="muted small">${p.author}, ${p.day}</span></span></a>`).join('')}</div></div></section>`; };
 
 const V = {
-  // The chosen one
+  // A1 is the chosen one
   A1: () => V.A2(true),
   A2: (plain) => { const group = (n, u, list, subs) => `<div>${plain === true ? row(u, n, '1.5').replace('class="row"', 'class="row main"') : fold(n, '1.5', chapters(list, u))}<div class="pair">${subs.map(([t, h]) => row(h, t)).join('')}</div></div>`;
     return `${head(false)}<main><div class="stage"><div class="wrap"><h1>Ask the Almighty Camel</h1><p>Cards, rules, errata and more for Riftbound</p><div class="ask">${field(hint())}</div></div></div>
