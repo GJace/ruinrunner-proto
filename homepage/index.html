@@ -197,7 +197,7 @@ function draw() {
   } else app.innerHTML = V[S.variant]();
   if (bare) { bar.remove(); return; }
   const b = (k, v, t) => `<button class="${S[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${t}</button>`;
-  bar.innerHTML = `<button data-c="-1" aria-label="Previous">&larr;</button><span>${S.variant} (${names[S.variant]})</span><button data-c="1" aria-label="Next">&rarr;</button><span>|</span>${b('theme', 'light', 'Light')}${b('theme', 'dark', 'Dark')}<span class="bd">|</span><button class="bd ${S.view ? 'on' : ''}" data-board>Phone + desktop</button>`;
+  bar.innerHTML = `<button data-c="-1" aria-label="Previous">&larr;</button><span>${S.variant} (${names[S.variant]})</span><button data-c="1" aria-label="Next">&rarr;</button><span>|</span>${Object.keys(names).map((n) => b('variant', n, n)).join('')}<span>|</span>${b('theme', 'light', 'Light')}${b('theme', 'dark', 'Dark')}<span class="bd">|</span><button class="bd ${S.view ? 'on' : ''}" data-board>Phone + desktop</button>`;
 }
 document.addEventListener('input', (e) => {
   if (!e.target.matches('[data-q]')) return;
