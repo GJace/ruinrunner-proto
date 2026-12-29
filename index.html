@@ -17,7 +17,7 @@ body{background:var(--surface);color:var(--on-surface);font:400 16px/24px Barlow
 a{color:var(--primary);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1,h2,h3{font-family:var(--title);text-wrap:balance}
-.wrap{max-width:960px;margin:auto;padding:0 var(--s4)}
+.wrap{max-width:1440px;margin:auto;padding:0 var(--s4)}
 header{background:var(--band);color:#dfb76c;border-bottom:2px solid var(--accent);padding:var(--s5) 0}
 h1{font-size:32px;line-height:36px}
 article{padding:var(--s6) 0;border-bottom:1px solid var(--outline-variant)}article:last-child{border:0}
@@ -25,19 +25,21 @@ h2{font-size:23px;line-height:28px}h3{font-size:18px;line-height:24px;margin:var
 .date{color:var(--on-surface-variant)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s4);margin:var(--s3) 0 var(--s4)}dt{color:var(--on-surface-variant)}dd{font-weight:600}
 .open{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s5);border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
-ul,ol{padding-left:20px;max-width:68ch}li+li{margin-top:var(--s2)}
+ul,ol{padding-left:20px}li+li{margin-top:var(--s2)}
 @media(min-width:600px){.wrap{padding:0 var(--s5)}}
-@media(min-width:840px){h1{font-size:44px;line-height:48px}article{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s6);padding:var(--s7) 0}.date{line-height:28px}}
+@media(min-width:840px){h1{font-size:44px;line-height:48px}article{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--s7)}article h3:first-child{margin-top:0;line-height:28px}}
 </style></head><body>
 <header><div class="wrap"><h1>RuinRunner prototype diary</h1></div></header>
 <main class="wrap">
 
 <article id="visual-design">
-  <p class="date">25-28 December 2026</p>
   <div>
+    <p class="date">25-28 December 2026</p>
     <h2>Visual design</h2>
     <dl><dt>Decision</dt><dd>Option D, Black and gold</dd><dt>Status</dt><dd>Refined, reviewed by the team</dd></dl>
     <a class="open" href="visual-design/index.html?variant=D">Open visual design</a>
+  </div>
+  <div>
     <h3>How we got there</h3>
     <ol>
       <li>Started from three directions: A Rulebook, B Banner, C Workbench.</li>
@@ -52,11 +54,13 @@ ul,ol{padding-left:20px;max-width:68ch}li+li{margin-top:var(--s2)}
 </article>
 
 <article id="homepage">
-  <p class="date">29 December 2026</p>
   <div>
+    <p class="date">28 December 2026</p>
     <h2>Homepage</h2>
     <dl><dt>Decision</dt><dd>Option A2, Search first, revised</dd><dt>Status</dt><dd>Refined, not yet reviewed by the team</dd></dl>
     <a class="open" href="homepage/index.html?variant=A2">Open homepage</a>
+  </div>
+  <div>
     <h3>How we got there</h3>
     <ol>
       <li>Three options, each built around one job: A Search first, B Directory, C What is current.</li>
@@ -71,11 +75,13 @@ ul,ol{padding-left:20px;max-width:68ch}li+li{margin-top:var(--s2)}
 </article>
 
 <article id="card-search">
-  <p class="date">29 December 2026</p>
   <div>
+    <p class="date">29 December 2026</p>
     <h2>Card search</h2>
     <dl><dt>Decision</dt><dd>None yet</dd><dt>Status</dt><dd>Unpolished, will need reviews first</dd></dl>
     <a class="open" href="card-search/index.html?variant=A">Open card search</a>
+  </div>
+  <div>
     <h3>Options to compare</h3>
     <ul>
       <li><a href="card-search/index.html?variant=A">A, Text rows</a>: filters in a panel, continuous scrolling.</li>
