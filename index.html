@@ -78,20 +78,22 @@ ul,ol{padding-left:20px}li+li{margin-top:var(--s2)}
 
 <article id="card-search">
   <div>
-    <p class="date">29 December 2026</p>
+    <p class="date">29 December 2026 - 2 January 2027</p>
     <h2>Card search</h2>
-    <dl><dt>Decision</dt><dd>None yet</dd><dt>Status</dt><dd>Unpolished, will need reviews first</dd></dl>
-    <a class="open" href="card-search/index.html?variant=A">Open card search</a>
+    <dl><dt>Decision</dt><dd>Option Z, Text and images</dd><dt>Status</dt><dd>Refined, not yet reviewed by the team</dd></dl>
+    <a class="open" href="card-search/index.html?variant=Z">Open card search</a>
   </div>
   <div>
-    <h3>Options to compare</h3>
-    <ul>
-      <li><a href="card-search/index.html?variant=A">A, Text rows</a>: filters in a panel, continuous scrolling.</li>
-      <li><a href="card-search/index.html?variant=B">B, Scans</a>: card images, a filter bar, pages.</li>
-      <li><a href="card-search/index.html?variant=C">C, A-Z index</a>: filters always visible, card text opens in place.</li>
-    </ul>
-    <h3>Found so far</h3>
-    <ul><li>A card image weighs about 616 KB, so a page of 24 is about 15 MB. Text rows need no images.</li></ul>
+    <h3>How we got there</h3>
+    <ol>
+      <li>Three options: <a href="card-search/index.html?variant=A">A Text rows</a>, <a href="card-search/index.html?variant=B">B Scans</a>, <a href="card-search/index.html?variant=C">C A-Z index</a>.</li>
+      <li>Z combines them: a text list from C and card images from B, with search and filters placed as in A. A toggle switches between the two.</li>
+      <li>The text list opens first. A card image weighs about 616 KB, so a page of 24 is about 15 MB.</li>
+      <li>Filters use the game's icons and stay in place when their numbers change. Energy is a slider with two handles.</li>
+      <li>Any choice counts inside a filter group, and all groups apply together.</li>
+      <li>Tapping a row shows the card text, with game icons for its symbols and keywords in their printed colors.</li>
+      <li>Ban, errata and ruling labels look the same in both views. Banned cards are black and white in the gallery.</li>
+    </ol>
   </div>
 </article>
 
