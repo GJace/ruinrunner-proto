@@ -102,6 +102,9 @@ dialog::backdrop{background:#000a}
 body.A2{padding-bottom:var(--barh)}
 @media(min-width:840px){.A2 .stage .wrap{min-height:307px;justify-content:center}.A2 .doors{grid-template-columns:1fr 1fr;align-items:start;margin-top:var(--s5)}.A2 .doors .row{font-size:20px;line-height:28px}.A2 .doors summary,.A2 .doors .main{font-size:28px;line-height:36px;min-height:72px}.A2 .news{margin-top:var(--s7)}.A2.busy .stage .wrap{min-height:0}}
 @media(max-width:839px){.A2 .news .lead{padding:var(--s2) 0}.A2 .news .lead strong{font:600 16px/24px Barlow,system-ui,sans-serif;margin:0;max-width:none}.A2 .news .lead .muted{display:block;font-size:14px;line-height:20px}}
+/* A1 has a third group, Cards: full width under the rulebooks, then a third column from 1200px */
+@media(min-width:840px){.A1 .doors>:nth-child(3){grid-column:1/-1}}
+@media(min-width:1200px){.A1 .doors{grid-template-columns:repeat(3,1fr);column-gap:var(--s6)}.A1 .doors>:nth-child(3){grid-column:auto}}
 
 /* prototype controls */
 #bar{position:fixed;z-index:99;bottom:0;left:0;right:0;height:56px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/1 system-ui,sans-serif;overflow-x:auto}
@@ -162,9 +165,9 @@ const news = () => { const [lead, ...rest] = D.posts; return `<section class="ne
 const V = {
   // A1 is the chosen one
   A1: () => V.A2(true),
-  A2: (plain) => { const group = (n, u, list, subs) => `<div>${plain === true ? row(u, n, '1.5').replace('class="row"', 'class="row main"') : fold(n, '1.5', chapters(list, u))}<div class="pair">${subs.map(([t, h]) => row(h, t)).join('')}</div></div>`;
+  A2: (plain) => { const group = (n, u, list, subs, ver = '1.5') => `<div>${plain === true ? row(u, n, ver).replace('class="row"', 'class="row main"') : fold(n, '1.5', chapters(list, u))}<div class="pair">${subs.map(([t, h]) => row(h, t)).join('')}</div></div>`;
     return `${head(false)}<main><div class="stage"><div class="wrap"><h1>Ask the Almighty Camel</h1><p>Cards, rules, errata and more for Riftbound</p><div class="ask">${field(hint())}</div></div></div>
-    <div class="wrap"><div data-out></div><div class="doors">${group('Core Rules', U.cr, D.cr, [['General Rulings', '/rules/general/'], ['Banlist', U.bans]])}${group('Tournament Rules', U.tr, D.tr, [['Quick TR', '/rules/short-tournament/'], ['Infractions', U.inf]])}</div>${news()}</div></main>${foot()}`; },
+    <div class="wrap"><div data-out></div><div class="doors">${group('Core Rules', U.cr, D.cr, [['General Rulings', '/rules/general/'], ['Banlist', U.bans]])}${group('Tournament Rules', U.tr, D.tr, [['Quick TR', '/rules/short-tournament/'], ['Infractions', U.inf]])}${plain === true ? group('Cards', '/cards/', null, [['Errata', '/cards/?filter=errata'], ['Card Rulings', '/cards/?filter=rulings']], '') : ''}</div>${news()}</div></main>${foot()}`; },
 
   // Job: get to one answer. Everything else is in the menu.
   A: () => `${head(false)}<main><div class="stage"><div class="wrap"><h1>Ask the Almighty Camel</h1><p>Cards, rules and penalties for Riftbound.</p><div class="ask">${field()}</div></div></div>
