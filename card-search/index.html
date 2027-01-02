@@ -5,7 +5,7 @@
      Z = Giacomo's mix, 2027-01-01: images (from B) and text (from C) behind one switch, filters and search placed as in A.
      ?variant=Z|A|B|C  &show=images|text &labels=slant|plain (Z only)  &theme=light|dark  &view=board  plus the filters themselves (q, only, type, domain, energy, set, rarity, page).
      Card links open the live site. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>PROTOTYPE - RuinRunner card list</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -167,6 +167,8 @@ body.slant .tag{border:0;border-radius:0;background:var(--k);padding:0 8px;font:
 
 .item .gi{color:var(--on-surface-variant)}.item .ds{display:flex;gap:var(--s1);flex:none}.item .ds:empty{display:none}
 .Z .chips .opt{background:#12151c;color:#e8eaee;border-color:var(--outline)}.Z .chips .dot.chaos{filter:brightness(1.5)} /* black in both themes; purple is too dark on it as is */
+/* While typing on a phone, only the search bar rises. --kb is the keyboard height on iOS, 0 elsewhere */
+@media(max-width:839px){body.Z.typing .find{bottom:var(--kb,0px)}body.typing #bar,body.typing .rail{display:none}}
 /* Z filters: every button has a fixed place and a fixed slot for its number, so nothing moves when numbers change */
 .zopts{display:grid;gap:var(--s2);grid-template-columns:repeat(12,minmax(0,1fr));column-gap:0;margin:0 -4px}
 .zopts .opt{grid-column:span var(--w);margin:0 4px;width:auto}
@@ -362,6 +364,20 @@ function select(slug) {
   const was = $('.peek', row); $$('.peek').forEach((x) => { $('button', x.parentElement).setAttribute('aria-expanded', 'false'); x.remove(); });
   if (!was) { row.insertAdjacentHTML('beforeend', `<div class="peek">${peek(c)}</div>`); $('button', row).setAttribute('aria-expanded', 'true'); }
 }
+// Keyboard on phones: Safari scrolls the page to show a field that the keyboard would cover.
+// So on iOS the bar goes up first, then gets the focus, and then sits exactly on the keyboard.
+const root = document.documentElement, vv = window.visualViewport, ios = !!window.CSS?.supports?.('-webkit-touch-callout', 'none');
+let kb = 0, touchY = null;
+const inBar = (e) => S.variant === 'Z' && innerWidth < 840 && e.target.closest?.('.find .field');
+const seat = () => { if (!document.body.classList.contains('typing') || !vv) return; const h = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); if (ios && h < 100) return; kb = h; root.style.setProperty('--kb', `${h}px`); };
+vv?.addEventListener('resize', seat); vv?.addEventListener('scroll', seat);
+document.addEventListener('touchstart', (e) => { touchY = inBar(e) ? e.touches[0].clientY : null; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  const box = inBar(e), q = box && $('input', box); if (!ios || !q || touchY === null || document.activeElement === q || e.target.closest('button') || Math.abs(e.changedTouches[0].clientY - touchY) > 10) return;
+  e.preventDefault(); root.style.setProperty('--kb', `${kb || Math.round(innerHeight / 2)}px`); document.body.classList.add('typing'); box.getBoundingClientRect(); q.focus({ preventScroll: true });
+}, { passive: false });
+document.addEventListener('focusin', (e) => { if (inBar(e) && e.target.matches('input')) { document.body.classList.add('typing'); seat(); } });
+document.addEventListener('focusout', (e) => { if (e.target.matches?.('[data-q]')) { document.body.classList.remove('typing'); root.style.removeProperty('--kb'); } });
 let sliding = false;
 // The two handles may cross: the range is always what lies between them
 function slideTo(r) { const [a, b] = $$('input', r).map((x) => +x.value), lo = Math.min(a, b), hi = Math.max(a, b); if (lo === F.lo && hi === F.hi) return; F.lo = lo; F.hi = hi; filtered(); }
