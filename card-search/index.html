@@ -2,8 +2,8 @@
 <!-- PROTOTYPE, throwaway. Question: how does someone find a card among 1,102, on a phone first?
      Three card lists in the approved "Black and gold" direction:
      A = text rows, filters in a sheet, continuous. B = scans, filter bar, pages. C = A-Z index, filters always visible, card text read in place.
-     Z = Giacomo's mix, 2027-01-01: images (from B) and text (from C) behind one switch, filters and search placed as in A.
-     ?variant=Z|A|B|C  &show=images|text &labels=slant|plain (Z only)  &theme=light|dark  &view=board  plus the filters themselves (q, only, type, domain, energy, set, rarity, page).
+     Z = the team's mix, 2027-01-01: images (from B) and text (from C) behind one switch, filters and search placed as in A.
+     ?variant=Z|A|B|C  &show=images|text &labels=slant|plain &side=closed &size=18|all (Z only)  &theme=light|dark  &view=board  plus the filters themselves (q, only, type, domain, energy, set, rarity, page).
      Card links open the live site. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>PROTOTYPE - RuinRunner card list</title>
@@ -160,8 +160,9 @@ body.slant .tag{border:0;border-radius:0;background:var(--k);padding:0 8px;font:
 .Z .view{display:none}
 .Zt .let{top:58px}.Zt section{scroll-margin-top:58px}
 @media(max-width:839px){.Zt [data-list],.Zt .chips{padding-right:28px}.Zt .rail{bottom:calc(var(--barh) + 73px)}}
+@media(max-width:599px){.Zi .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:600px){.Zi .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:840px){.Z .cols{gap:var(--s6)}.Z .find{background:var(--surface)}.Zt .let{top:130px}.Zi .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1100px){.Zi .grid{grid-template-columns:repeat(5,minmax(0,1fr))}.Zt .cols{grid-template-columns:280px minmax(0,1fr) 320px}
+@media(min-width:1100px){.Zi .grid{grid-template-columns:repeat(6,minmax(0,1fr))}.Zt .cols{grid-template-columns:280px minmax(0,1fr) 320px}
  .Zt .view{display:block;position:sticky;top:74px;align-self:start;max-height:calc(100vh - 74px - var(--barh));overflow:auto;padding:var(--s4) var(--s1)}
  .Zt .view .scan{width:240px;margin-bottom:var(--s4)}}
 
@@ -180,7 +181,18 @@ body.slant .tag{border:0;border-radius:0;background:var(--k);padding:0 8px;font:
 .Z .side{scrollbar-gutter:stable}.Z .find .fb{position:relative;width:var(--touch);padding:0;justify-content:center;flex:none}
 .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:13px;line-height:20px;font-weight:600;text-align:center}
 .link[data-reset]{color:var(--del)}
-.tog.dk{display:none}@media(min-width:840px){.tog.ph{display:none}.tog.dk{display:flex;flex:none}}
+.tog.dk,.per.dk{display:none}@media(min-width:840px){.tog.ph,.per.ph{display:none}.tog.dk{display:flex;flex:none}.per.dk{display:flex}}
+.per{display:flex;align-items:center;gap:var(--s2);flex:none;color:var(--on-surface-variant)}
+/* Own arrow: the browser's sits too close to the edge. The box is drawn 24px high, like the toggle; the part to tap stays 48px */
+.per .sel{position:relative;display:flex;align-items:center}.per .sel svg{position:absolute;right:7px;width:14px;height:14px;pointer-events:none}
+.per .sel::before{content:"";position:absolute;inset:calc(50% - 12px) 0;border:1px solid var(--outline);border-radius:6px;pointer-events:none}
+.per select{-webkit-appearance:none;appearance:none;height:var(--touch);padding:0 26px 0 9px;border:0;background:none;color:var(--on-surface);font:inherit;font-size:16px;cursor:pointer;outline:0}
+.per select option{background:var(--surface);color:var(--on-surface)}.per .sel:has(:focus-visible)::before{outline:3px solid var(--accent);outline-offset:2px}
+/* Phone: title far left, toggle far right, cards per page in the middle */
+@media(max-width:839px){.Z .headline{justify-content:space-between;flex-wrap:nowrap}.Z .tog.ph{margin-right:calc(-1*var(--s2))}}
+/* Phone: no number beside the title. Once something is filtered, it opens the line of applied filters */
+@media(max-width:839px){.Z .headline [data-count]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.Z .cnt{align-self:center;white-space:nowrap;margin-right:var(--s1)}@media(min-width:840px){.Z .cnt,.Z .chips:not(:has(button)){display:none}}
 dialog .main{min-width:168px}
 .range{--t:28px;position:relative;height:44px;cursor:pointer;touch-action:pan-y}
 .range::before,.range::after{content:"";position:absolute;top:20px;height:4px;border-radius:2px;pointer-events:none}
@@ -192,8 +204,19 @@ dialog .main{min-width:168px}
 .range input::-moz-range-thumb{box-sizing:border-box;pointer-events:auto;cursor:grab;width:28px;height:28px;border-radius:50%;background:var(--surface-container);border:3px solid var(--accent)}
 .range input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--on-surface);outline-offset:2px}.range input:focus-visible::-moz-range-thumb{outline:3px solid var(--on-surface);outline-offset:2px}
 .ticks{position:relative;display:flex;justify-content:space-between;padding:0 4px;font-size:13px;line-height:20px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}.ticks span{width:20px;text-align:center}.ticks .on{color:var(--on-surface)}
-@media(min-width:840px){.Z .cols{grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh + 130px)}}
-@media(min-width:1100px){.Zt .cols{grid-template-columns:320px minmax(0,1fr) 320px}}
+@media(min-width:840px){.Z .cols{grid-template-columns:160px minmax(0,1fr);min-height:calc(100vh + 130px)}}
+@media(min-width:1100px){.Zt .cols{grid-template-columns:160px minmax(0,1fr) 320px}}
+/* Narrow filter column, desktop only: half the old 320px, one choice per row. The phone sheet keeps two per row */
+@media(min-width:840px){.Z .side{scrollbar-width:thin;margin-right:-16px;padding-right:16px} /* the scroll bar runs in the gap, beside the filters */
+ .Z .side .zopts{row-gap:var(--s1)}.Z .side .zopts .opt{grid-column:span 12;min-width:0;min-height:32px;padding:0 6px}
+ .Z .side .ticks{padding:0 14px}.Z .side .ticks span{width:0;display:flex;justify-content:center}.Z .side .ticks span:not(:nth-child(3n+1)){visibility:hidden}}
+/* Desktop: the page uses the whole window, header and footer included */
+@media(min-width:840px){.Z .wrap{max-width:none;padding:0 var(--s4)}}
+/* Desktop: the filter column folds away. The phone's filter button takes its place, left of the search bar.
+   The rest keeps its exact width (page minus filters and gap) and moves to the center */
+.fold{position:absolute;top:calc(var(--s5) - 8px);right:16px;width:40px;height:40px;border-radius:var(--r);color:var(--on-surface-variant)}.fold:hover{color:var(--on-surface)}
+@media(min-width:840px){.Z.shut .side{display:none}.Z.shut .find .fb{display:flex;order:-1}.Z.shut .cols{grid-template-columns:minmax(0,1fr);max-width:calc(100% - 160px - var(--s6));margin:0 auto}}
+@media(min-width:1100px){.Zt.shut .cols{grid-template-columns:minmax(0,1fr) 320px}}
 
 /* prototype controls */
 #bar{position:fixed;z-index:99;bottom:0;left:0;right:0;height:56px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/1 system-ui,sans-serif;overflow-x:auto}
@@ -209,21 +232,21 @@ const CARDS = [{"slug":"abandon","t":"Abandon","img":"https://riftdecks.com/img/
 const LIVE = 'https://ruinrunner.com', SCAN_MB = 0.6; // median of 21 scans measured on 2026-12-29: 616 KB
 const P = new URLSearchParams(location.search);
 const names = { Z: 'Text and images', A: 'Text rows', B: 'Scans', C: 'A-Z index' };
-const S = { variant: names[P.get('variant')] ? P.get('variant') : 'Z', show: P.get('show') === 'images' ? 'images' : 'text', labels: P.get('labels') === 'plain' ? 'plain' : 'slant', theme: P.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), view: P.get('view') || '' };
+const S = { variant: names[P.get('variant')] ? P.get('variant') : 'Z', show: P.get('show') === 'images' ? 'images' : 'text', labels: P.get('labels') === 'plain' ? 'plain' : 'slant', side: P.get('side') === 'closed' ? 'closed' : '', size: /^(\d+|all)$/.test(P.get('size')) ? P.get('size') : '', theme: P.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), view: P.get('view') || '' };
 const bare = P.has('bare'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app'), bar = $('#bar'), dlg = $('#dlg'), desk = () => innerWidth >= (S.variant === 'Z' ? 1100 : 840); // room for the card beside the list
 const isList = () => S.variant === 'C' || (S.variant === 'Z' && S.show === 'text'), isPaged = () => S.variant === 'B' || (S.variant === 'Z' && S.show === 'images');
-const ico = { search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>', menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18" fill="currentColor"/>', right:'<path d="m9 6 6 6-6 6"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>', image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>', list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', filter:'<path d="M4 6h16M7 12h10M10 18h4"/>' };
+const ico = { search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>', menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18" fill="currentColor"/>', right:'<path d="m9 6 6 6-6 6"/>', fold:'<path d="m12 6-6 6 6 6M19 6l-6 6 6 6"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>', image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>', list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', down:'<path d="m6 9 6 6 6-6"/>', grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', filter:'<path d="M4 6h16M7 12h10M10 18h4"/>' };
 const i = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const cap = (t) => t.replace(/\b[a-z]/g, (m) => m.toUpperCase());
 const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’.]/g, '');
 
-/* ---- filters: any of the choices inside a group, all groups together ---- */
+/* ---- filters: all groups together. Z allows one choice per group, like the live site; A, B and C still allow several ---- */
 const DOM = ['fury', 'body', 'calm', 'mind', 'chaos', 'order', 'colorless'];
 const G = {
   only:   { label: 'Show only', opts: [['banned', 'Banned'], ['errata', 'Errata'], ['rulings', 'Rulings']], has: (c, v) => v === 'banned' ? !!c.ban : v === 'errata' ? c.err : c.rul > 0 },
-  type:   { label: 'Type', opts: ['unit', 'champion', 'spell', 'gear', 'battlefield', 'legend', 'rune'].map((v) => [v, cap(v)]), has: (c, v) => v === 'champion' ? (c.sup || '').includes('champion') : c.type === v },
+  type:   { label: 'Type', opts: ['unit', 'champion', 'spell', 'gear', 'battlefield', 'legend', 'rune', 'signature'].map((v) => [v, cap(v)]), has: (c, v) => v === 'champion' || v === 'signature' ? (c.sup || '').includes(v) : c.type === v },
   domain: { label: 'Domain', opts: DOM.map((v) => [v, v === 'colorless' ? 'No Domain' : cap(v)]), has: (c, v) => c.dom.includes(v) },
   energy: { label: 'Energy', opts: [...'01234567'].map((v) => [v, v]).concat([['8', '8+'], ['none', 'None']]), has: (c, v) => v === 'none' ? c.en === null : v === '8' ? c.en >= 8 : c.en === +v },
   set:    { label: 'Set', opts: ['Radiance', 'Vendetta', 'Unleashed', 'Spiritforged', 'Origins', 'Origins Proving Grounds'].map((v) => [v, v.replace('Proving Grounds', 'PG')]), has: (c, v) => c.sets.includes(v) },
@@ -257,15 +280,15 @@ const dot = (d, alone) => d === 'colorless' ? '' : `<span class="dot ${d}"${alon
 const opt = (k, [v, l], n) => `<button class="opt" data-f="${k}" data-val="${esc(v)}" aria-pressed="${F[k].has(v)}">${k === 'domain' ? dot(v) : ''}<span>${esc(l)}</span>${n ? '<span class="n"></span>' : ''}</button>`;
 const group = (k, n) => `<div class="fg"><h3>${G[k].label}</h3><div class="opts" role="group" aria-label="${G[k].label}">${G[k].opts.map((o) => opt(k, o, n)).join('')}</div></div>`;
 // Button widths in twelfths: 3 = four on a line, 4 = three, 6 = two
-const WIDE = { only: () => 4, type: (v) => ['rune', 'spell', 'gear'].includes(v) ? 4 : 6, domain: (v) => v === 'colorless' ? 6 : 3, set: () => 6, rarity: () => 6 };
-const ZTYPES = ['unit', 'champion', 'battlefield', 'legend', 'rune', 'spell', 'gear'];
-const zopt = (k, [v, l]) => `<button class="opt" style="--w:${WIDE[k](v)}" data-f="${k}" data-val="${esc(v)}" aria-pressed="${F[k].has(v)}"${k === 'domain' ? ` title="${l}"` : l !== v && k === 'set' ? ` title="${v}"` : ''}>${k === 'domain' && v !== 'colorless' ? dot(v, true) : `${k === 'type' || k === 'rarity' ? `<span class="gi ${v}"></span>` : ''}<span>${esc(l)}</span>`}<span class="n"></span></button>`;
+const WIDE = { only: () => 4, type: () => 6, domain: (v) => v === 'colorless' ? 6 : 3, set: () => 6, rarity: () => 6 };
+const ZTYPES = ['unit', 'champion', 'spell', 'gear', 'legend', 'signature', 'battlefield', 'rune']; // Signature has no game icon, so it shows as a word
+const zopt = (k, [v, l]) => `<button class="opt" style="--w:${WIDE[k](v)}" data-f="${k}" data-val="${esc(v)}" aria-pressed="${F[k].has(v)}"${k === 'domain' ? ` title="${l}"` : l !== v && k === 'set' ? ` title="${v}"` : ''}>${k === 'domain' && v !== 'colorless' ? dot(v, true) : `${(k === 'type' && v !== 'signature') || k === 'rarity' ? `<span class="gi ${v}"></span>` : ''}<span>${esc(l)}</span>`}<span class="n"></span></button>`;
 const zgroup = (k) => k === 'energy'
   ? `<div class="zfg" role="group" aria-label="Energy"><div class="range"><input type="range" min="0" max="${MAX}" value="${F.lo}" aria-label="Lowest energy"><input type="range" min="0" max="${MAX}" value="${F.hi}" aria-label="Highest energy"></div><div class="ticks" aria-hidden="true">${Array.from({ length: MAX + 1 }, (_, n) => `<span>${n}</span>`).join('')}</div></div>`
   : `<div class="zfg fg-${k}" role="group" aria-label="${G[k].label}">${k === 'only' ? `<h3 style="margin-bottom:8px">${G[k].label}</h3>` : ''}<div class="zopts">${(k === 'type' ? ZTYPES.map((v) => G.type.opts.find((o) => o[0] === v)) : G[k].opts).map((o) => zopt(k, o)).join('')}</div></div>`;
 // Applied filters: icons for type, domain and rarity, short codes for sets
 const CODE = { Radiance: 'RAD', Vendetta: 'VEN', Unleashed: 'UNL', Spiritforged: 'SFD', 'Origins Proving Grounds': 'OGS', Origins: 'OGN' };
-const chip = (k, v, l) => { const z = S.variant === 'Z', face = z && k === 'set' ? CODE[v] : z && k === 'domain' && v !== 'colorless' ? dot(v) : z && (k === 'type' || k === 'rarity') ? `<span class="gi ${v}"></span>` : (k === 'energy' ? 'Energy ' : '') + l;
+const chip = (k, v, l) => { const z = S.variant === 'Z', face = z && k === 'set' ? CODE[v] : z && k === 'domain' && v !== 'colorless' ? dot(v) : z && ((k === 'type' && v !== 'signature') || k === 'rarity') ? `<span class="gi ${v}"></span>` : (k === 'energy' ? 'Energy ' : '') + l;
   return `<button class="opt has" data-f="${k}" data-val="${esc(v)}" data-chip title="${esc(l)}" aria-label="Remove ${esc(l)}">${face}${i('x')}</button>`; };
 const toggle = (at) => `<button class="tog ${at}" role="switch" aria-checked="${S.show === 'images'}" aria-label="Show card images" data-show="${S.show === 'images' ? 'text' : 'images'}">${i('list')}<span class="track"></span>${i('image')}</button>`;
 const groups = () => Object.keys(G).map((k) => S.variant === 'Z' ? zgroup(k) : group(k, true)).join('');
@@ -281,12 +304,16 @@ const none = () => { const n = used() && F.q ? searched().length : 0; return `<d
 
 /* ---- variants: shell once, then paint() on every change ---- */
 let shown = 60, open = null, panel = null;
-const PER = 24;
+// Cards per page in Z's gallery: multiples of the cards per row. The first one is the default, as on the live site.
+const SIZES = { ph: ['10', '20', '50', '100', 'all'], dk: ['18', '30', '60', '120', '300', 'all'] };
+const wide = () => innerWidth >= 840, size = (at = wide() ? 'dk' : 'ph') => SIZES[at].includes(S.size) ? S.size : SIZES[at][0];
+const per = () => S.variant !== 'Z' ? 24 : size() === 'all' ? CARDS.length : +size();
+const picker = (at) => S.show === 'images' ? `<label class="per ${at}" title="Cards per page">${i('grid')}<span class="sel"><select data-per aria-label="Cards per page">${SIZES[at].map((n) => `<option value="${n}"${n === size(at) ? ' selected' : ''}>${n === 'all' ? 'All' : n}</option>`).join('')}</select>${i('down')}</span></label>` : '';
 const V = {
-  // Giacomo's mix. Same search, filters and results in both views; only the list changes.
-  Z: { shell: () => `${head()}<main class="wrap"><div class="cols"><aside class="side" aria-label="Filters">${groups()}<button class="link" data-reset>Clear all</button></aside><div>
-      <div class="headline"><h1>Cards</h1>${toggle('ph')}<span class="muted" data-count aria-live="polite"></span></div>
-      <div class="find">${field()}${toggle('dk')}<button class="fb" data-sheet aria-label="Filters">${i('filter')}<span class="badge" data-fb hidden></span></button></div><div class="chips"></div><div data-list></div></div>${S.show === 'text' ? '<aside class="view" aria-label="Selected card"></aside>' : ''}</div></main>${S.show === 'text' ? '<div class="rail" aria-hidden="true"></div>' : ''}${foot()}`,
+  // the team's mix. Same search, filters and results in both views; only the list changes.
+  Z: { shell: () => `${head()}<main class="wrap"><div class="cols"><aside class="side" aria-label="Filters"><button class="ib fold" data-fold aria-label="Hide filters" title="Hide filters">${i('fold')}</button>${groups()}<button class="link" data-reset>Clear all</button></aside><div>
+      <div class="headline"><h1>Cards</h1>${picker('ph')}${toggle('ph')}<span class="muted" data-count aria-live="polite"></span></div>
+      <div class="find">${field()}${picker('dk')}${toggle('dk')}<button class="fb" data-sheet aria-label="Filters">${i('filter')}<span class="badge" data-fb hidden></span></button></div><div class="chips"></div><div data-list></div></div>${S.show === 'text' ? '<aside class="view" aria-label="Selected card"></aside>' : ''}</div></main>${S.show === 'text' ? '<div class="rail" aria-hidden="true"></div>' : ''}${foot()}`,
     list: (r) => V[S.show === 'text' ? 'C' : 'B'].list(r) },
 
   // One text line per card, no scans. Everything else is behind one button on a phone, in a side column on desktop.
@@ -299,9 +326,9 @@ const V = {
   B: { shell: () => `${head()}<main><div class="wrap"><div class="headline"><h1>Cards</h1><span class="muted" data-count aria-live="polite"></span></div><div class="find">${field()}</div></div>
       <div class="strip"><div class="wrap"><div class="line">${G.only.opts.map((o) => opt('only', o)).join('')}${Object.keys(G).slice(1).map((k) => `<button class="opt" data-panel="${k}" aria-expanded="false"><span></span>${i('right')}</button>`).join('')}<button class="link small" data-reset style="flex:none">Clear</button></div><div class="panel" hidden></div></div></div>
       <div class="wrap"><div data-list></div></div></main>${foot()}`,
-    list: (r) => { const last = Math.ceil(r.length / PER); F.page = Math.min(F.page, last); const from = (F.page - 1) * PER;
-      return `<div class="grid">${r.slice(from, from + PER).map((c) => `<a class="cell${c.ban === 'Banned' ? ' out' : ''}" href="${href(c)}"><span class="pic"><img src="${c.img}" loading="lazy" width="744" height="1039" alt="">${allTags(c)}</span><b>${esc(c.t)}</b></a>`).join('')}</div>
-      <nav class="pager" aria-label="Pages"><button class="opt" data-page="${F.page - 1}"${F.page < 2 ? ' disabled' : ''}>Previous</button><span>Page ${F.page} of ${last}</span><button class="opt" data-page="${F.page + 1}"${F.page >= last ? ' disabled' : ''}>Next</button></nav>`; } },
+    list: (r) => { const PER = per(), last = Math.ceil(r.length / PER); F.page = Math.min(F.page, last); const from = (F.page - 1) * PER;
+      return `<div class="grid">${r.slice(from, from + PER).map((c) => `<a class="cell${c.ban === 'Banned' ? ' out' : ''}" href="${href(c)}"><span class="pic"><img src="${c.img}" loading="lazy" width="744" height="1039" alt="">${allTags(c)}</span><b>${esc(c.t)}</b></a>`).join('')}</div>${last < 2 ? '' : `
+      <nav class="pager" aria-label="Pages"><button class="opt" data-page="${F.page - 1}"${F.page < 2 ? ' disabled' : ''}>Previous</button><span>Page ${F.page} of ${last}</span><button class="opt" data-page="${F.page + 1}"${F.page >= last ? ' disabled' : ''}>Next</button></nav>`}`; } },
 
   // Whole list at once, A to Z. No set, no rarity. The card text opens in place, beside the list on desktop.
   C: { shell: () => `${head()}<main class="wrap"><div class="cols"><div><div class="headline"><h1>Cards</h1><span class="muted" data-count aria-live="polite"></span><button class="link small" data-reset style="margin-left:auto;min-height:0">Clear</button></div>
@@ -313,7 +340,7 @@ const V = {
       const by = {}; for (const c of r) (by[/[a-z]/i.test(c.t[0]) ? norm(c.t[0]).toUpperCase() : '#'] ??= []).push(c);
       return Object.entries(by).map(([l, x]) => `<section data-l="${l}"><div class="let">${l}</div>${x.map(item).join('')}</section>`).join(''); } },
 };
-// Symbols follow Core Rules 135.2.e: [A] is any domain, [C] is the card's own domain. Cards with several domains use the rainbow for [C] too, as Giacomo asked.
+// Symbols follow Core Rules 135.2.e: [A] is any domain, [C] is the card's own domain. Cards with several domains use the rainbow for [C] too, as the team asked.
 // Keywords get the color printed on the cards, read from the scans on 2027-01-02. [>] is an arrow, [>>] is not shown.
 const LET = { R: 'fury', O: 'body', G: 'calm', B: 'mind', P: 'chaos', Y: 'order' };
 const sym = (cls, label) => `<span class="sy ${cls}" role="img" aria-label="${label}"></span>`;
@@ -352,7 +379,7 @@ function paint() {
   for (const b of $$('[data-panel]')) { const k = b.dataset.panel, n = F[k].size; $('span', b).textContent = n === 1 ? G[k].opts.find((o) => F[k].has(o[0]))[1] : n ? `${G[k].label}: ${n}` : G[k].label; b.classList.toggle('has', !!n); b.setAttribute('aria-expanded', panel === k); }
   for (const b of $$('.link[data-reset]')) b.style.visibility = used() ? '' : 'hidden'; // keeps its space
   for (const r of $$('.range')) { const [a, b] = $$('input', r); r.style.setProperty('--lo', F.lo / MAX); r.style.setProperty('--hi', F.hi / MAX); if (!sliding) { a.value = F.lo; b.value = F.hi; } $$('.ticks span', r.parentElement).forEach((x, n) => x.classList.toggle('on', n >= F.lo && n <= F.hi)); }
-  const chips = $('.chips', app); if (chips) chips.innerHTML = Object.keys(G).flatMap((k) => isRange(k) ? (ranged() ? [`<button class="opt has" data-range aria-label="Remove energy ${span()}">Energy ${span().replace(' to ', '-')}${i('x')}</button>`] : []) : [...F[k]].map((x) => chip(k, x, G[k].opts.find((o) => o[0] === x)[1]))).join('');
+  const chips = $('.chips', app); if (chips) chips.innerHTML = (S.variant === 'Z' && (used() || F.q.trim()) ? `<span class="cnt muted">${$('[data-count]', app).textContent}</span>` : '') + Object.keys(G).flatMap((k) => isRange(k) ? (ranged() ? [`<button class="opt has" data-range aria-label="Remove energy ${span()}">Energy ${span().replace(' to ', '-')}${i('x')}</button>`] : []) : [...F[k]].map((x) => chip(k, x, G[k].opts.find((o) => o[0] === x)[1]))).join('');
   const fb = $('[data-fb]', app); if (fb && S.variant === 'Z') { fb.textContent = used(); fb.hidden = !used(); fb.parentElement.setAttribute('aria-label', used() ? `Filters, ${used()} applied` : 'Filters'); } else if (fb) fb.textContent = used() ? `Filters: ${used()}` : 'Filters';
   const go = $('[data-go]', dlg); if (go) go.textContent = `Show ${result.length} card${result.length === 1 ? '' : 's'}`;
   if (isList()) { const rail = $('.rail'); rail.innerHTML = $$('section[data-l]', app).map((s) => `<span>${s.dataset.l}</span>`).join(''); open = null; if (desk() && result.length) select(result[0].slug); else $('.view').innerHTML = ''; }
@@ -379,6 +406,9 @@ document.addEventListener('touchend', (e) => {
 document.addEventListener('focusin', (e) => { if (inBar(e) && e.target.matches('input')) { document.body.classList.add('typing'); seat(); } });
 document.addEventListener('focusout', (e) => { if (e.target.matches?.('[data-q]')) { document.body.classList.remove('typing'); root.style.removeProperty('--kb'); } });
 let sliding = false;
+// A new size opens the page that holds the first card of the old one
+document.addEventListener('change', (e) => { if (!e.target.matches('[data-per]')) return; const first = (F.page - 1) * per(); S.size = e.target.value; F.page = Math.floor(first / per()) + 1; paint(); toList(); });
+let was = wide(); addEventListener('resize', () => { if (wide() === was) return; was = wide(); if (S.variant === 'Z' && S.show === 'images' && S.view !== 'board') { $$('.per').forEach((x) => { $('select', x).value = size(x.classList.contains('dk') ? 'dk' : 'ph'); }); paint(); } });
 // The two handles may cross: the range is always what lies between them
 function slideTo(r) { const [a, b] = $$('input', r).map((x) => +x.value), lo = Math.min(a, b), hi = Math.max(a, b); if (lo === F.lo && hi === F.hi) return; F.lo = lo; F.hi = hi; filtered(); }
 document.addEventListener('change', (e) => { const r = e.target.closest('.range'); if (!r) return; const [a, b] = $$('input', r), swap = +a.value > +b.value, focus = document.activeElement; sliding = false; paint(); if (swap) (focus === a ? b : a).focus(); });
@@ -386,13 +416,21 @@ function filtered() { change(); if (S.variant === 'Z') toList(); }
 function change() { shown = 60; F.page = 1; paint(); }
 function toList() { const l = $('[data-list]', app); if (l.getBoundingClientRect().top < 0) scrollTo(0, l.getBoundingClientRect().top + scrollY - 130); }
 
-function url(o) { const q = new URLSearchParams(); for (const [k, v] of Object.entries({ ...S, ...o })) if (v && (!['show', 'labels'].includes(k) || S.variant === 'Z')) q.set(k, v); if (F.q) q.set('q', F.q); for (const k in G) if (isRange(k)) { if (ranged()) q.set(k, `${F.lo}-${F.hi}`); } else if (F[k].size) q.set(k, [...F[k]].join(',')); if (isPaged() && F.page > 1) q.set('page', F.page); return '?' + q; }
+function url(o) { const q = new URLSearchParams(); for (const [k, v] of Object.entries({ ...S, ...o })) if (v && (!['show', 'labels', 'side', 'size'].includes(k) || S.variant === 'Z')) q.set(k, v); if (F.q) q.set('q', F.q); for (const k in G) if (isRange(k)) { if (ranged()) q.set(k, `${F.lo}-${F.hi}`); } else if (F[k].size) q.set(k, [...F[k]].join(',')); if (isPaged() && F.page > 1) q.set('page', F.page); return '?' + q; }
 function set(o) { Object.assign(S, o); shown = 60; panel = null; scrollTo(0, 0); draw(); }
+// Folds or opens the filter column. The first card in view stays where it is.
+function fold(side) {
+  const at = $$('.item,.cell', app).find((x) => x.getBoundingClientRect().top >= 130), top = at?.getBoundingClientRect().top;
+  S.side = side; document.body.classList.toggle('shut', !!side); history.replaceState(null, '', url({}));
+  if (at && scrollY > 0) scrollBy(0, at.getBoundingClientRect().top - top);
+  $(side ? '.fb' : '.fold', app).focus({ preventScroll: true });
+}
 function cycle(d) { const k = Object.keys(names); set({ variant: k[(k.indexOf(S.variant) + d + k.length) % k.length] }); }
 let scans = 0; const tally = () => { const t = $('#tally'); if (t) t.textContent = `Scans loaded: ${scans}, about ${(scans * SCAN_MB).toFixed(1)} MB`; };
 document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') { scans++; tally(); } }, true);
 function draw() {
-  document.documentElement.dataset.theme = S.theme; document.body.className = S.variant + (S.variant === 'Z' ? (S.show === 'text' ? ' Zt' : ' Zi') + (S.labels === 'slant' ? ' slant' : '') : '') + (bare ? ' bare' : ''); scans = 0;
+  if (S.variant === 'Z') for (const k in G) if (!isRange(k)) F[k] = new Set([...F[k]].slice(0, 1)); // old links, or coming from A, B or C
+  document.documentElement.dataset.theme = S.theme; document.body.className = S.variant + (S.variant === 'Z' ? (S.show === 'text' ? ' Zt' : ' Zi') + (S.labels === 'slant' ? ' slant' : '') + (S.side ? ' shut' : '') : '') + (bare ? ' bare' : ''); scans = 0;
   if (S.view === 'board' && !bare) {
     const f = (c, t) => `<div><p>${c === 'ph' ? 'Phone' : 'Desktop'}, ${t}</p><div class="${c}"><iframe title="${c} ${t}" src="${esc(url({ theme: t, view: '' }))}&bare=1"></iframe></div></div>`;
     app.innerHTML = `<div id="board">${f('ph', 'light')}${f('dk', 'light')}${f('ph', 'dark')}${f('dk', 'dark')}</div>`; history.replaceState(null, '', url({}));
@@ -413,10 +451,12 @@ document.addEventListener('click', (e) => {
   else if ('board' in d) set({ view: S.view ? '' : 'board' });
   else if ('toggle' in d) set({ theme: S.theme === 'dark' ? 'light' : 'dark' });
   else if ('global' in d) alert('Opens the site-wide search. Designed in "Global search".');
-  else if (d.f) { const s = F[d.f]; s.has(d.val) ? s.delete(d.val) : s.add(d.val); filtered(); }
+  else if (d.f) { const s = F[d.f], on = s.has(d.val); if (S.variant === 'Z') s.clear(); on ? s.delete(d.val) : s.add(d.val); filtered(); }
   else if ('reset' in d) { for (const k in G) F[k].clear(); F.lo = 0; F.hi = MAX; filtered(); }
   else if ('range' in d) { F.lo = 0; F.hi = MAX; filtered(); }
   else if ('clear' in d) { e.preventDefault(); const q = $('[data-q]', app); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); }
+  else if ('fold' in d) fold('closed');
+  else if ('sheet' in d && S.variant === 'Z' && innerWidth >= 840) fold('');
   else if ('sheet' in d) { dlg.innerHTML = `<div class="hd"><h2>Filters</h2><button class="ib" data-close aria-label="Close">${i('x')}</button></div><div class="bd">${groups()}</div><div class="ft"><button class="link" data-reset>Clear all</button><button class="main" data-go data-close></button></div>`; dlg.showModal(); paint(); }
   else if ('close' in d) { dlg.close(); toList(); }
   else if (d.panel) { panel = panel === d.panel ? null : d.panel; const p = $('.panel', app); p.hidden = !panel; if (panel) p.innerHTML = `<div class="opts">${G[panel].opts.map((o) => opt(panel, o, true)).join('')}</div>`; paint(); }
@@ -427,6 +467,6 @@ document.addEventListener('click', (e) => {
 });
 const slide = (e) => { const rail = e.target.closest?.('.rail'); if (!rail || (e.type === 'pointermove' && !e.buttons)) return; const r = rail.getBoundingClientRect(), s = [...rail.children], n = Math.max(0, Math.min(s.length - 1, Math.floor((e.clientY - r.top) / r.height * s.length))); if (!s[n] || s[n].classList.contains('on')) return; s.forEach((x, k) => x.classList.toggle('on', k === n)); $(`section[data-l="${s[n].textContent}"]`, app).scrollIntoView(); };
 addEventListener('pointerdown', slide); addEventListener('pointermove', slide);
-addEventListener('keydown', (e) => { if (e.target.matches('input') || dlg.open) return; if (e.key === 'ArrowLeft') cycle(-1); if (e.key === 'ArrowRight') cycle(1); });
+addEventListener('keydown', (e) => { if (e.target.matches('input,select') || dlg.open) return; if (e.key === 'ArrowLeft') cycle(-1); if (e.key === 'ArrowRight') cycle(1); });
 draw();
 </script></body></html>
